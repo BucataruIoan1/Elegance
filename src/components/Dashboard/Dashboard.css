@@ -1,0 +1,438 @@
+.dashboard-shell {
+  min-height: 100vh;
+  display: flex;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-topbar {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 26px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.dashboard-topbar-toggle {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.35);
+  color: rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.dashboard-topbar-toggle:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-topbar-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.dashboard-content {
+  padding: 38px 40px;
+}
+
+.dashboard-h1 {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 400;
+  margin: 0;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.dashboard-subtitle {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-help {
+  margin-top: 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-service-tabs {
+  margin-top: 26px;
+  display: inline-flex;
+  gap: 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.dashboard-tab {
+  padding: 14px 18px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+
+.dashboard-tab + .dashboard-tab {
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-tab-active {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-cards {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dashboard-card {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.dashboard-card-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.dashboard-card-left {
+  min-width: 0;
+}
+
+.dashboard-card-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.dashboard-card-sub {
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-card-right {
+  text-align: right;
+  font-family: var(--font-serif);
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.dashboard-card-date {
+  font-size: 15px;
+}
+
+.dashboard-card-time {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #b1413a;
+}
+
+.dashboard-card-actions {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dashboard-card-actions-wide {
+  gap: 8px;
+}
+
+.dashboard-card-actions-edit {
+  align-self: end;
+}
+
+.dashboard-action {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.35);
+  color: rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-action-primary {
+  background: #b1413a;
+  border-color: #b1413a;
+  color: #fff;
+}
+
+.dashboard-confirm {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #b1413a;
+  background: #b1413a;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dashboard-cancel {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.35);
+  color: rgba(0, 0, 0, 0.65);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dashboard-card-edit {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.dashboard-edit-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 162px 136px 188px;
+  gap: 14px;
+  align-items: end;
+}
+
+.dashboard-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-edit-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-edit-input {
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0 12px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.timepicker-root {
+  position: relative;
+}
+
+.timepicker-trigger {
+  height: 38px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  text-align: left;
+}
+
+.timepicker-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.timepicker-value {
+  font-family: var(--font-sans);
+}
+
+.timepicker-popover {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.12);
+  display: flex;
+  overflow: hidden;
+}
+
+.timepicker-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 92px;
+}
+
+.timepicker-col-right {
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.timepicker-col-header {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.5);
+  text-align: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.timepicker-list {
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.timepicker-option {
+  width: 100%;
+  padding: 7px 12px;
+  background: transparent;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  text-align: center;
+}
+
+.timepicker-option:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.timepicker-option-active {
+  background: #b1413a;
+  color: #fff;
+}
+
+@media (min-width: 721px) {
+  .dashboard-shell-collapsed .dashboard-content {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+@media (max-width: 960px) {
+  .dashboard-content {
+    padding: 28px 26px;
+  }
+
+  .dashboard-h1 {
+    font-size: 44px;
+  }
+
+  .dashboard-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card-row {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .dashboard-card-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(0, 0, 0, 0.25);
+    border: none;
+    padding: 0;
+  }
+
+  .dashboard-topbar {
+    padding: 0 16px;
+  }
+
+  .dashboard-content {
+    padding: 20px 16px;
+  }
+
+  .dashboard-h1 {
+    font-size: 34px;
+  }
+
+  .dashboard-subtitle {
+    font-size: 14px;
+  }
+
+  .dashboard-service-tabs {
+    max-width: 100%;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .dashboard-tab {
+    flex: 0 0 auto;
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  .dashboard-card {
+    padding: 12px 14px;
+  }
+
+  .dashboard-card-title {
+    font-size: 17px;
+  }
+
+  .dashboard-card-right {
+    text-align: left;
+  }
+
+  .dashboard-card-actions {
+    flex-wrap: wrap;
+  }
+}

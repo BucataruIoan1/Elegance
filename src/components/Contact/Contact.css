@@ -1,0 +1,147 @@
+.contact-page {
+  min-height: 100vh;
+  position: relative;
+  padding: 6rem 1.5rem 4.5rem;
+  background: var(--color-background);
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.contact-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  font-size: clamp(3.25rem, 6vw, 5.75rem);
+  margin-bottom: 0.6rem;
+}
+
+.contact-subtitle {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  line-height: 1.7;
+  margin-bottom: 4rem;
+  max-width: 46rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+}
+
+.contact-info {
+  display: grid;
+  gap: 3.25rem;
+}
+
+.contact-block-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  font-size: 1.9rem;
+  margin-bottom: 1rem;
+}
+
+.contact-block-body {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  line-height: 1.75;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-link {
+  color: var(--color-foreground);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-link:hover {
+  opacity: 0.8;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.contact-field {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contact-label {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  font-size: 0.95rem;
+}
+
+.contact-input {
+  width: 100%;
+  background: var(--color-card);
+  border: none;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: box-shadow 0.25s ease;
+}
+
+.contact-input:focus {
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.contact-textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+
+.contact-submit {
+  justify-self: start;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  padding: 1rem 2.75rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.contact-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.contact-submit:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.contact-sent {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 768px) {
+  .contact-page {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 6rem;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-page {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
+}

@@ -1,0 +1,26 @@
+.service-box {
+  padding: 1.5rem 2rem;
+  background: var(--color-card);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--color-foreground);
+  transition: background-color 0.3s ease, transform 0.25s ease;
+  text-align: left;
+  border-radius: 0.5rem;
+  caret-color: transparent;
+}
+
+.service-box:hover {
+  background: var(--color-secondary);
+}
+
+.service-box-selected {
+  background: var(--color-secondary);
+}
+
+.service-box:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

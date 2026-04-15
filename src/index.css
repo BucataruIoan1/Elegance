@@ -1,0 +1,51 @@
+:root {
+  --color-background: hsl(30, 33%, 96%);
+  --color-foreground: hsl(15, 6%, 18%);
+  --color-primary: hsl(8, 42%, 50%);
+  --color-secondary: hsl(30, 25%, 78%);
+  --color-card: hsl(30, 20%, 93%);
+  --color-muted: hsl(30, 20%, 90%);
+  --color-border: hsl(30, 15%, 85%);
+  --color-muted-foreground: hsl(15, 6%, 40%);
+
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  caret-color: transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+button {
+  font-family: var(--font-serif);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+input,
+textarea,
+[contenteditable='true'] {
+  caret-color: auto;
+}

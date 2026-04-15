@@ -1,0 +1,117 @@
+.dashboard-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 1.5rem 4.5rem;
+  background: var(--color-background);
+}
+
+.dashboard-login-container {
+  width: 100%;
+  max-width: 42rem;
+}
+
+.dashboard-login-brand {
+  position: fixed;
+  top: 2rem;
+  left: 3rem;
+  z-index: 60;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  color: var(--color-foreground);
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.dashboard-login-brand:hover {
+  color: #b1413a;
+}
+
+.dashboard-login-card {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .dashboard-login-brand {
+    top: 1.5rem;
+    left: 1.5rem;
+  }
+}
+
+.dashboard-login-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  font-size: 2.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.dashboard-login-subtitle {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  line-height: 1.7;
+  margin-bottom: 2.25rem;
+}
+
+.dashboard-login-error {
+  font-family: var(--font-sans);
+  color: hsl(0 84% 45%);
+  margin-bottom: 1.75rem;
+}
+
+.dashboard-login-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.dashboard-login-field {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dashboard-login-label {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  font-size: 0.95rem;
+}
+
+.dashboard-login-input {
+  width: 100%;
+  background: var(--color-card);
+  border: none;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: box-shadow 0.25s ease;
+}
+
+.dashboard-login-input:focus {
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.dashboard-login-submit {
+  margin-top: 0.75rem;
+  justify-self: start;
+  width: 100%;
+  background: hsl(8 45% 45%);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  padding: 1.05rem 2.75rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.dashboard-login-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dashboard-login-submit:not(:disabled):hover {
+  transform: translateY(-1px);
+}
