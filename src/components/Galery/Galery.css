@@ -81,6 +81,7 @@
 }
 
 .galery-img {
+  display: block;
   height: 100%;
   width: 100%;
   object-fit: cover;
@@ -163,11 +164,14 @@
 .galery-section-full .galery-item,
 .galery-section-full .galery-item.portrait {
   grid-row: auto;
+  aspect-ratio: 3 / 4;
 }
 
 .galery-section-full .galery-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .galery-section-preview .galery-grid {
@@ -177,9 +181,12 @@
 .galery-section-preview .galery-item,
 .galery-section-preview .galery-item.portrait {
   grid-row: auto;
+  aspect-ratio: 3 / 4;
 }
 
 .galery-section-preview .galery-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }

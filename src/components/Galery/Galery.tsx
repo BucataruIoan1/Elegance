@@ -13,6 +13,7 @@ type GaleryImage = {
   category: string;
   group: GaleryGroup;
   portrait?: boolean;
+  objectPosition?: string;
 };
 
 const toTitle = (name: string) =>
@@ -21,15 +22,21 @@ const toTitle = (name: string) =>
     .replace(/[-_]+/g, ' ')
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
+const imagePositionOverrides: Record<string, string> = {
+  Image_1_Coafura: 'center top',
+  Image_2_Coafura: '100% 50%',
+};
+
 const makeImagesFromGlob = (mods: Record<string, string>, group: GaleryGroup): GaleryImage[] => {
   return Object.entries(mods)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, src]) => {
       const filename = path.split('/').pop() ?? '';
+      const nameWithoutExt = filename.replace(/\.[^.]+$/, '');
       const pretty = toTitle(filename);
       const category = group === 'machiaj' ? 'Machiaj' : 'Coafură';
       const alt = `${category} — ${pretty}`;
-      return { src, alt, category, group };
+      return { src, alt, category, group, objectPosition: imagePositionOverrides[nameWithoutExt] };
     });
 };
 
@@ -69,9 +76,9 @@ const Galery: React.FC<{ variant?: GaleryVariant }> = ({ variant = 'preview' }) 
 
   const shownImages = React.useMemo(() => {
     if (!isFull) {
-      const hair = images.filter((img) => img.group === 'coafura');
-      const makeupTop3 = images.filter((img) => img.group === 'machiaj').slice(0, 3);
-      return [...hair, ...makeupTop3];
+      const hair = images.filter((img) => img.group === 'coafura').slice(0, 4);
+      const makeup = images.filter((img) => img.group === 'machiaj').slice(0, 5);
+      return [...hair, ...makeup];
     }
     return images.filter((img) => img.group === activeGroup);
   }, [activeGroup, isFull]);
@@ -135,7 +142,13 @@ const Galery: React.FC<{ variant?: GaleryVariant }> = ({ variant = 'preview' }) 
               transition={{ delay: i * 0.12, duration: 0.8 }}
               viewport={{ once: true, amount: 0.35 }}
             >
-              <img className="galery-img" src={img.src} alt={img.alt} loading="lazy" />
+              <img
+                className="galery-img"
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                style={img.objectPosition ? { objectPosition: img.objectPosition } : undefined}
+              />
               <div className="galery-overlay">
                 <span className="galery-category">{img.category}</span>
               </div>
