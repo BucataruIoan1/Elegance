@@ -40,6 +40,7 @@ type UseProgramareResult = {
   lastName: string;
   phone: string;
   notes: string;
+  gdprAccepted: boolean;
   canConfirm: boolean;
   submitError: string | null;
   submitting: boolean;
@@ -56,6 +57,7 @@ type UseProgramareResult = {
   setLastName: (value: string) => void;
   setPhone: (value: string) => void;
   setNotes: (value: string) => void;
+  setGdprAccepted: (value: boolean) => void;
   confirm: () => Promise<void>;
   goBack: () => void;
 };
@@ -125,6 +127,7 @@ export const useProgramare = (): UseProgramareResult => {
   const [lastName, setLastName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const [gdprAccepted, setGdprAccepted] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -185,6 +188,7 @@ export const useProgramare = (): UseProgramareResult => {
     setLastName('');
     setPhone('');
     setNotes('');
+    setGdprAccepted(false);
     setIsConfirmed(false);
     setSubmitting(false);
     setSubmitError(null);
@@ -221,7 +225,7 @@ export const useProgramare = (): UseProgramareResult => {
     return digits.length >= 7;
   }, [phone]);
 
-  const canConfirm = Boolean(firstName.trim() && lastName.trim() && phoneOk && service && occasion && selectedDate && time);
+  const canConfirm = Boolean(firstName.trim() && lastName.trim() && phoneOk && service && occasion && selectedDate && time && gdprAccepted);
 
   const formattedAppointment = useMemo(() => {
     if (!selectedDate || !time) return '';
@@ -462,6 +466,7 @@ export const useProgramare = (): UseProgramareResult => {
         lastName: lastName.trim(),
         phone: phone.trim() ? phone.trim() : null,
         details: notes.trim() ? notes.trim() : null,
+        isGdprAccepted: gdprAccepted,
       });
       setIsConfirmed(true);
     } catch {
@@ -501,6 +506,7 @@ export const useProgramare = (): UseProgramareResult => {
     lastName,
     phone,
     notes,
+    gdprAccepted,
     canConfirm,
     submitError,
     submitting,
@@ -517,6 +523,7 @@ export const useProgramare = (): UseProgramareResult => {
     setLastName,
     setPhone,
     setNotes,
+    setGdprAccepted,
     confirm,
     goBack,
   };

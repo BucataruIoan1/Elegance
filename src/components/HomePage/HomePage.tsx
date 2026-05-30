@@ -64,6 +64,9 @@ const HomePage: React.FC = () => {
             <Link className="footer-link" to="/contact">
               Contact
             </Link>
+            <Link className="footer-link" to="/politica-confidentialitate">
+              Politica de confidențialitate
+            </Link>
           </nav>
           <div className="footer-copy">© {year} Elegance Salon</div>
         </div>

@@ -46,6 +46,13 @@ export const useNavbar = (): UseNavbarResult => {
     };
   }, [isHome]);
 
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
   const toggleMenu = useCallback(() => {
     setIsOpen((v) => !v);
   }, []);

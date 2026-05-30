@@ -1,0 +1,70 @@
+.privacy-page {
+  min-height: 100vh;
+  position: relative;
+  padding: 6rem 1.5rem 4.5rem;
+  background: var(--color-background);
+}
+
+.privacy-container {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.privacy-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  margin-bottom: 0.6rem;
+}
+
+.privacy-subtitle {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  line-height: 1.7;
+  margin-bottom: 3.5rem;
+  max-width: 46rem;
+}
+
+.privacy-content {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.privacy-section-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.privacy-text {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  line-height: 1.8;
+  margin-bottom: 0.6rem;
+}
+
+.privacy-list {
+  font-family: var(--font-sans);
+  color: var(--color-muted-foreground);
+  line-height: 1.9;
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.privacy-list li {
+  margin-bottom: 0.3rem;
+}
+
+.privacy-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.privacy-link:hover {
+  opacity: 0.7;
+}

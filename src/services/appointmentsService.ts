@@ -19,6 +19,7 @@ export type EleganceCreateAppointmentRequest = {
   lastName: string;
   phone: string | null;
   details: string | null;
+  isGdprAccepted: boolean;
 };
 
 export type EleganceAppointmentDayAvailability = {
@@ -150,6 +151,7 @@ export const appointmentsService = {
         LastName: request.lastName,
         Phone: request.phone,
         Details: request.details,
+        IsGdprAccepted: request.isGdprAccepted,
       })
       .select(selectFields)
       .single();

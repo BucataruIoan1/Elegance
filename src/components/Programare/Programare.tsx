@@ -1,5 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useProgramare } from '../../hooks/useProgramare';
 import ServiceBox from '../ServiceBox/ServiceBox';
 import OccasionBox from '../OccasionBox/OccasionBox';
@@ -33,6 +34,7 @@ const Programare: React.FC = () => {
     lastName,
     phone,
     notes,
+    gdprAccepted,
     canConfirm,
     submitError,
     submitting,
@@ -49,6 +51,7 @@ const Programare: React.FC = () => {
     setLastName,
     setPhone,
     setNotes,
+    setGdprAccepted,
     confirm,
     goBack,
   } = useProgramare();
@@ -315,6 +318,22 @@ const Programare: React.FC = () => {
                         />
                       </label>
                     </div>
+
+                    <label className="gdpr-consent">
+                      <input
+                        type="checkbox"
+                        className="gdpr-checkbox"
+                        checked={gdprAccepted}
+                        onChange={(e) => setGdprAccepted(e.target.checked)}
+                      />
+                      <span className="gdpr-text">
+                        Sunt de acord cu prelucrarea datelor mele personale conform{' '}
+                        <Link to="/politica-confidentialitate" className="gdpr-link" target="_blank" rel="noopener noreferrer">
+                          Politicii de confidențialitate
+                        </Link>
+                        . *
+                      </span>
+                    </label>
 
                     <button
                       type="button"

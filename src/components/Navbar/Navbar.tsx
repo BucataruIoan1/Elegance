@@ -8,7 +8,6 @@ const navLinks = [
   { title: "Acasă", href: "/" },
   { title: "Galerie", href: "/galery" },
   { title: "Programare", href: "/programare" },
-  { title: "Dashboard", href: "/dashboard/login" },
   { title: "Contact", href: "/contact" },
 ];
 

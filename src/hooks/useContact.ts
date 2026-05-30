@@ -8,6 +8,8 @@ type UseContactResult = {
   setPhone: (value: string) => void;
   message: string;
   setMessage: (value: string) => void;
+  gdprAccepted: boolean;
+  setGdprAccepted: (value: boolean) => void;
   isSent: boolean;
   closeSent: () => void;
   isSending: boolean;
@@ -20,6 +22,7 @@ export const useContact = (): UseContactResult => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
+  const [gdprAccepted, setGdprAccepted] = useState(false);
   const [isSent, setIsSent] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
@@ -40,7 +43,7 @@ export const useContact = (): UseContactResult => {
     return digits.length >= 7;
   }, [phone]);
 
-  const canSend = Boolean(!isSending && name.trim() && phoneOk && message.trim());
+  const canSend = Boolean(!isSending && name.trim() && phoneOk && message.trim() && gdprAccepted);
 
   const onSubmit: React.FormEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
@@ -58,6 +61,7 @@ export const useContact = (): UseContactResult => {
           Phone: phone.trim() ? phone.trim() : null,
           CreatedAt: new Date().toISOString(),
           IsRead: false,
+          IsGdprAccepted: gdprAccepted,
         });
 
       if (error) throw new Error(error.message);
@@ -66,6 +70,7 @@ export const useContact = (): UseContactResult => {
       setName('');
       setPhone('');
       setMessage('');
+      setGdprAccepted(false);
       sentTimerIdRef.current = window.setTimeout(() => {
         setIsSent(false);
         sentTimerIdRef.current = null;
@@ -84,6 +89,8 @@ export const useContact = (): UseContactResult => {
     setPhone,
     message,
     setMessage,
+    gdprAccepted,
+    setGdprAccepted,
     isSent,
     closeSent,
     isSending,

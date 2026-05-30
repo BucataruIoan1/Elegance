@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useContact } from '../../hooks/useContact';
 import SuccessNotify from '../shared/SuccessNotify/SuccessNotify';
 import BackButton from '../shared/BackButton/BackButton';
@@ -13,6 +14,8 @@ const Contact: React.FC = () => {
     setPhone,
     message,
     setMessage,
+    gdprAccepted,
+    setGdprAccepted,
     isSent,
     closeSent,
     isSending,
@@ -118,6 +121,22 @@ const Contact: React.FC = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Scrie-ne un mesaj..."
               />
+            </label>
+
+            <label className="gdpr-consent">
+              <input
+                type="checkbox"
+                className="gdpr-checkbox"
+                checked={gdprAccepted}
+                onChange={(e) => setGdprAccepted(e.target.checked)}
+              />
+              <span className="gdpr-text">
+                Sunt de acord cu prelucrarea datelor mele personale conform{' '}
+                <Link to="/politica-confidentialitate" className="gdpr-link" target="_blank" rel="noopener noreferrer">
+                  Politicii de confidențialitate
+                </Link>
+                . *
+              </span>
             </label>
 
             <button className="contact-submit" type="submit" disabled={!canSend}>
